@@ -1,0 +1,22 @@
+const express = require("express");
+const User = require("../models/User");
+
+const router = express.Router();
+
+// CREATE USER
+router.post("/", async (req, res) => {
+  try {
+    const user = await User.create(req.body);
+    res.json(user);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// GET ALL USERS
+router.get("/", async (req, res) => {
+  const users = await User.find();
+  res.json(users);
+});
+
+module.exports = router;
